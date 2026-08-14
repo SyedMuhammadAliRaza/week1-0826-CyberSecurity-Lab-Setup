@@ -1,4 +1,4 @@
-<h1 align="center">💻 Cybersecurity Lab Environment Setup</h1>
+<h1 align="center">🔒 Building a Home Cybersecurity Practice Lab</h1>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Cybersecurity-0F172A?style=for-the-badge&labelColor=2563EB&logo=kalilinux&logoColor=white" alt="Cybersecurity" />
@@ -25,54 +25,54 @@
 
 ---
 
-# 🎯 Lab Purpose
+# 🎯 Why This Lab Exists
 
-The purpose of this lab is to build a **controlled and isolated cybersecurity environment** using Oracle VirtualBox and Kali Linux.
+This project documents the process of standing up an **isolated, self-contained cybersecurity lab** using Oracle VirtualBox and Kali Linux.
 
-A dedicated virtual lab provides a safer environment for practicing cybersecurity concepts without directly experimenting on production systems or unauthorized networks.
+Running a dedicated virtual environment means security concepts can be tested and practiced without touching real production systems or networks that aren't mine to experiment on.
 
-The lab will be used as a foundation for practical learning in:
+This setup acts as the groundwork for hands-on skill-building across:
 
-- Networking
-- Linux
-- Cisco
-- Ethical Hacking
-- VAPT
-- Security Labs
-- Python
-- Security Automation
+- Networking fundamentals
+- Linux administration
+- Cisco technologies
+- Ethical hacking
+- Vulnerability Assessment & Penetration Testing (VAPT)
+- Security lab exercises
+- Python scripting
+- Security automation
 
 ---
 
-# 🖥️ Lab Environment
+# 🖥️ System & Lab Specs
 
-| Component | Details |
+| Item | Value |
 |---|---|
-| Host Operating System | Windows |
-| Processor | Intel Core i3 / i5 |
-| RAM | 8 GB or more |
-| Storage | 256 GB or more |
-| Virtualization Platform | Oracle VirtualBox 7.2.14 |
-| Guest Operating System | Kali Linux 2026.2 |
-| Network Type | NAT Network |
-| Network CIDR | 10.0.0.0/24 |
-| Kali Linux IP | 10.0.0.2/24 |
-| Gateway | 10.0.0.1 |
-| DNS | 8.8.8.8 |
+| Host OS | Windows |
+| CPU | Intel Core i3 / i5 |
+| Memory | 8 GB minimum |
+| Disk Space | 256 GB minimum |
+| Hypervisor | Oracle VirtualBox 7.2.14 |
+| Guest OS | Kali Linux 2026.2 |
+| Networking Mode | NAT Network |
+| Subnet | 10.0.0.0/24 |
+| Kali Linux Address | 10.0.0.2/24 |
+| Default Gateway | 10.0.0.1 |
+| DNS Server | 8.8.8.8 |
 
-> **Note:** Update the specifications above with your actual system details.
+> **Note:** Swap in your own hardware specs where relevant.
 
 ---
 
-# 🔗 Tools & Resources
+# 🔗 Software & Download Links
 
 - **7-Zip:** [https://7-zip.org/download.html](https://7-zip.org/download.html)
-- **VirtualBox:** [https://virtualbox.org/wiki/Downloads](https://virtualbox.org/wiki/Downloads)
+- **Oracle VirtualBox:** [https://virtualbox.org/wiki/Downloads](https://virtualbox.org/wiki/Downloads)
 - **Kali Linux:** [https://kali.org/get-kali](https://kali.org/get-kali)
 
 ---
 
-# 📝 Steps 1/6
+# 📝 Phase Checklist (1 of 6)
 
 - 7-Zip
 - Oracle VirtualBox
@@ -84,53 +84,53 @@ The lab will be used as a foundation for practical learning in:
 
 ---
 
-# 🛡️ Lab Setup
+# 🛡️ Build Overview
 
-The Networkwalks Phase 1 workflow consists of six setup steps:
+The first phase of the Networkwalks program breaks down into six milestones:
 
-1. Install 7-Zip
-2. Install Oracle VirtualBox
-3. Configure the VirtualBox NAT Network
-4. Download and import Kali Linux
-5. Configure Kali Linux IP settings
-6. Create a VM snapshot
-
----
----
-
-# 🚀 Phase 01 — Lab Setup
-
-## 1️⃣ 7-Zip Installation
-
-### What I Did
-Installed **7-Zip** to extract and manage the virtual machine files required for the cybersecurity lab.
-
-### Why
-The Kali Linux VM files need to be extracted and prepared before importing them into the virtualization environment.
-
-**Status:** ✅ Completed
+1. Get 7-Zip installed
+2. Set up Oracle VirtualBox
+3. Build the VirtualBox NAT Network
+4. Pull down and import the Kali Linux VM
+5. Assign Kali Linux its network settings
+6. Take a snapshot of the finished VM
 
 ---
+---
 
-## 2️⃣ Oracle VirtualBox Installation
+# 🚀 Phase 01 — Standing Up the Lab
 
-### What I Did
-Installed and configured **Oracle VirtualBox** as the virtualization platform for the cybersecurity laboratory.
+## 1️⃣ Getting 7-Zip Ready
 
-### Why
-VirtualBox provides the virtualized environment required to run Kali Linux as a separate virtual machine.
+### Task
+Installed **7-Zip** so the Kali Linux VM archive could be unpacked and staged.
 
-**Status:** ✅ Completed
+### Reasoning
+Before the VM can be imported into the hypervisor, its files need to be extracted from the downloaded archive.
+
+**Status:** ✅ Done
 
 ---
 
-## 3️⃣ NAT Network Configuration
+## 2️⃣ Setting Up Oracle VirtualBox
 
-### What I Did
-Created a dedicated **NAT Network** in Oracle VirtualBox for the cybersecurity lab.
+### Task
+Installed and configured **Oracle VirtualBox** to serve as the lab's virtualization layer.
 
-### Why
-The NAT Network provides a controlled virtual networking environment for the laboratory machines.
+### Reasoning
+VirtualBox is what actually hosts Kali Linux as an isolated virtual machine, separate from the host OS.
+
+**Status:** ✅ Done
+
+---
+
+## 3️⃣ Building the NAT Network
+
+### Task
+Set up a dedicated **NAT Network** inside VirtualBox specifically for this lab.
+
+### Reasoning
+A NAT Network gives the lab machines a contained, controllable virtual network to operate in.
 
 ```text
 Network Type : NAT Network
@@ -138,19 +138,19 @@ Network CIDR : 10.0.0.0/24
 DHCP         : Enabled
 ```
 
-**Status:** ✅ Completed
+**Status:** ✅ Done
 
 ---
 
-## 4️⃣ Kali Linux VM Setup
+## 4️⃣ Importing the Kali Linux VM
 
-### What I Did
-Downloaded and imported the **Kali Linux virtual machine** into Oracle VirtualBox and connected the VM to the configured `NatNetwork`.
+### Task
+Downloaded the **Kali Linux VM**, imported it into VirtualBox, and attached it to the `NatNetwork` created above.
 
-### Why
-Kali Linux is used as the primary cybersecurity operating environment for practical security learning, laboratory exercises, and authorized security testing.
+### Reasoning
+Kali Linux serves as the main platform for hands-on security work — labs, practice exercises, and authorized testing.
 
-### VM Configuration
+### VM Details
 ```text
 Operating System : Kali Linux
 Version          : 2026.2
@@ -159,34 +159,34 @@ Network          : NatNetwork
 Login            : kali / kali
 ```
 
-**Status:** ✅ Completed
+**Status:** ✅ Done
 
 ---
 
-## ⚠️ Troubleshooting Encountered
+## ⚠️ A Bump in the Road
 
-### Issue: GRUB Rescue Error on First Boot
+### Problem: GRUB Rescue Error on Boot
 
 ```text
 error: ../../../grub-core/fs/fshelp.c:260:file '/boot/grub/i386-pc/normal.mod' not found.
 grub rescue>
 ```
 
-**Root Cause:** The extracted Kali VM files were stored in a OneDrive-synced folder. OneDrive cloud storage ran out of space, leaving the VM files incomplete/corrupted (visible as red "X" sync-failure icons in File Explorer).
+**What Caused It:** The extracted Kali VM files were sitting in a folder synced to OneDrive. Once OneDrive's cloud storage filled up, the VM files ended up incomplete or corrupted — confirmed by red "X" sync-error icons in File Explorer.
 
-**Fix:** Moved the extracted Kali VM folder to a local, non-cloud-synced directory, then re-imported it cleanly into VirtualBox.
+**How It Was Fixed:** Relocated the extracted Kali VM folder to a local drive outside any cloud-sync directory, then re-imported it into VirtualBox from scratch.
 
-**Status:** ✅ Resolved
+**Status:** ✅ Fixed
 
 ---
 
-## 5️⃣ Kali Linux Network Configuration
+## 5️⃣ Configuring Kali's Network Settings
 
-### What I Did
-Configured the **Kali Linux network interface** with the required IP address, subnet, gateway, and DNS settings.
+### Task
+Set the **Kali Linux network interface's** IP address, subnet mask, gateway, and DNS.
 
-### Why
-Proper IP configuration is required for Kali Linux to communicate with the configured **NAT Network** and access network resources.
+### Reasoning
+Correct IP configuration lets Kali Linux talk to the NAT Network and reach outside resources.
 
 ```text
 IP Address : 10.0.0.2/24
@@ -194,32 +194,32 @@ Gateway    : 10.0.0.1
 DNS        : 8.8.8.8
 ```
 
-### Commands Used
+### Commands Run
 ```bash
 ip a
 sudo nmcli connection modify "Wired connection 1" ipv4.dad-timeout 0
 ping google.com
 ```
 
-**Status:** ✅ Completed
+**Status:** ✅ Done
 
 ---
 
-## 6️⃣ VirtualBox Snapshot
+## 6️⃣ Taking a VirtualBox Snapshot
 
-### What I Did
-Created a **VirtualBox snapshot** after completing the initial Kali Linux lab configuration.
+### Task
+Captured a **snapshot** of the VM once initial Kali Linux setup was finished.
 
-### Why
-The snapshot provides a **safe restore point** before continuing with future cybersecurity labs and experiments.
+### Reasoning
+Having a snapshot means there's a clean checkpoint to roll back to before diving into future labs and experiments.
 
-**Snapshot Purpose:** Lab Backup & Recovery
+**Snapshot Purpose:** Backup & recovery point
 
-**Status:** ✅ Completed
+**Status:** ✅ Done
 
 ---
 
-# 🏗️ Lab Architecture
+# 🏗️ How the Lab Fits Together
 
 ```text
 Host Machine
@@ -241,41 +241,41 @@ Cybersecurity Labs
 
 ---
 
-# 🧠 Key Learning
+# 🧠 What I Took Away From This
 
-During this phase, I gained practical experience with:
+Working through this phase gave me hands-on exposure to:
 
-- Virtual machine deployment
-- VirtualBox configuration
-- Kali Linux setup
-- IPv4 and subnet configuration
-- NAT networking
-- Linux network configuration
-- Routing and connectivity verification
-- Diagnosing cloud-sync storage issues affecting VM files
-- VM snapshot and recovery
-
----
-
-# 🔐 Security & Ethics
-
-This laboratory is intended for **educational and authorized cybersecurity practice only**.
-
-Security testing should only be performed on systems, networks, applications, or devices that you own or have explicit permission to test.
+- Deploying virtual machines
+- Configuring VirtualBox
+- Setting up Kali Linux
+- IPv4 addressing and subnetting
+- NAT-based networking
+- Configuring Linux network interfaces
+- Verifying routing and connectivity
+- Troubleshooting cloud-sync storage problems affecting VM files
+- Creating and restoring VM snapshots
 
 ---
 
-# 👨‍🏫 Mentor
+# 🔐 Responsible Use Notice
+
+This lab exists strictly for **learning and authorized cybersecurity practice**.
+
+Any security testing should be limited to systems, networks, applications, or devices you own — or have explicit, documented permission to test.
+
+---
+
+# 👨‍🏫 Mentorship Credit
 
 **Waqas Karim (CCIE)**
 
-Thank you for the technical guidance and practical learning opportunity throughout the internship.
+Appreciate the technical direction and the opportunity to learn hands-on throughout this internship.
 
 ---
 
-# 📊 Phase 01 Progress
+# 📊 Phase 01 Status
 
-**6 / 6 Steps Completed ✅**
+**6 / 6 Milestones Complete ✅**
 
 > 🔐 **Learn • Practice • Build • Secure**
 
